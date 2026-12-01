@@ -1,7 +1,7 @@
 <?php
 require_once "koneksi.php";
 
-$id = $_GET['id'];
+$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 $query = "SELECT * FROM anggota WHERE id = ? ";
 $stmt = mysqli_prepare($koneksi, $query);
@@ -9,7 +9,7 @@ mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
-$data = mysqli_fetch_assoc($result);
+$data = mysqli_fetch_assoc($result) ?? [];
 
 ?>
 
@@ -34,44 +34,44 @@ $data = mysqli_fetch_assoc($result);
 
     <form action="proses_update.php" method="post">
         <input type="hidden" name="id"
-            value="<?= $data['id']; ?>">
+            value="<?= $data['id'] ?? ''; ?>">
 
         <label for="no_anggota">No. Anggota</label><br>
         <input type="text" id="no_anggota" name="no_anggota"
-            value="<?= htmlspecialchars($data['no_anggota']); ?>"
+            value="<?= htmlspecialchars($data['no_anggota'] ?? ''); ?>"
             maxlength="15" required><br>
 
         <label for="nama">Nama Lengkap</label><br>
         <input type="text" name="nama_lengkap"
-            value="<?= htmlspecialchars($data['nama_lengkap']); ?>"><br>
+            value="<?= htmlspecialchars($data['nama_lengkap'] ?? ''); ?>"><br>
 
         <label for="email">Email</label><br>
         <input type="text" id="email" name="email"
-            value="<?= htmlspecialchars($data['email']); ?>"><br>
+            value="<?= htmlspecialchars($data['email'] ?? ''); ?>"><br>
 
         <label for="no_hp">No. Handphone</label><br>
         <input type="text" name="no_hp" id="no_hp"
-            value="<?= htmlspecialchars($data['no_hp']); ?>"><br>
+            value="<?= htmlspecialchars($data['no_hp'] ?? ''); ?>"><br>
 
         <label for="jenis_anggota">Jenis Anggota</label>
         <select id="jenis_anggota" name="jenis_anggota" required>
 
             <option value="mahasiswa"
-                <?= $data['jenis_anggota'] == "Mahasiswa" ? "selected" : ""; ?>>Mahasiswa
+                <?= ($data['jenis_anggota'] ?? '') == "Mahasiswa" ? "selected" : ""; ?>>Mahasiswa
             </option>
 
             <option value="dosen"
-                <?= $data['jenis_anggota'] == "Dosen" ? "selected" : ""; ?>> Dosen
+                <?= ($data['jenis_anggota'] ?? '') == "Dosen" ? "selected" : ""; ?>> Dosen
             </option>
                  
             <option value="Tenaga Kependidikan"
-                <?= $data['jenis_anggota'] == "Tenaga Kependidikan" ? "selected" : ""; ?>> Tenaga Kependidikan
+                <?= ($data['jenis_anggota'] ?? '') == "Tenaga Kependidikan" ? "selected" : ""; ?>> Tenaga Kependidikan
             </option>
                 
         </select><br>
 
          <label for="alamat">Alamat</label>
-        <textarea id="alamat" name="alamat" rows="4"><?php echo htmlspecialchars($data['alamat']); ?></textarea><br>
+        <textarea id="alamat" name="alamat" rows="4"><?php echo htmlspecialchars($data['alamat'] ?? ''); ?></textarea><br>
 
         <button type="submit">Simpan</button><br>
 
