@@ -1,0 +1,21 @@
+<?php
+session_start();
+
+$_SESSION = [];
+
+if (ini_get("session_use_cookies")) {
+    $p = session_get_cookie_params();
+    setcookie(
+        session_name(),
+        '',
+        time() - 42000,
+        $p['path'],
+        $p['domain'],
+        $p['secure'],
+        $p['hhtponly']
+    );
+}
+
+session_destroy();
+header("Location: login.php");
+exit;
