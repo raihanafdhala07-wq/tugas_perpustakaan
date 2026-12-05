@@ -12,7 +12,7 @@ if (ini_get("session_use_cookies")) {
         $p['path'],
         $p['domain'],
         $p['secure'],
-        $p['hhtponly']
+        $p['httponly']
     );
 }
 

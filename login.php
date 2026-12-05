@@ -1,3 +1,9 @@
+<?php
+session_start();
+$error = $_SESSION['login_error'] ?? '' ;
+unset($_SESSION['login_error']);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
